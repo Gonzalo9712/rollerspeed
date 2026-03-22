@@ -31,9 +31,4 @@ public class HomeController {
         return "servicios";
     }
 
-    @GetMapping("/eventos")
-    public String eventos() {
-        return "eventos";
-    }
-
 }

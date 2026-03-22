@@ -4,43 +4,83 @@
 
 <nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/">Roller Speed</a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+    <!-- Logo / Inicio -->
+    <a class="navbar-brand" th:href="@{/}">Roller Speed</a>
+
+    <!-- Botón colapsable -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav ms-auto">
 
+        <!-- INICIO -->
         <li class="nav-item">
-          <a class="nav-link" href="/">Inicio</a>
+          <a class="nav-link" th:href="@{/}">Inicio</a>
         </li>
 
-        <li class="nav-item">
-          <a class="nav-link" href="/mision">Misión</a>
+        <!-- CORPORATIVO -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Corporativo
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" th:href="@{/mision}">Misión</a></li>
+            <li><a class="dropdown-item" th:href="@{/vision}">Visión</a></li>
+            <li><a class="dropdown-item" th:href="@{/valores}">Valores</a></li>
+            <li><a class="dropdown-item" th:href="@{/servicios}">Servicios</a></li>
+          </ul>
         </li>
 
-        <li class="nav-item">
-          <a class="nav-link" href="/vision">Visión</a>
+        <!-- REGISTRO -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Registro
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" th:href="@{/inscripcion/estudiantes}">Estudiantes</a></li>
+            <li><a class="dropdown-item" th:href="@{/inscripcion/instructor}">Instructor</a></li>
+            <li><a class="dropdown-item" th:href="@{/clases}">Clases</a></li>
+          </ul>
         </li>
 
-        <li class="nav-item">
-          <a class="nav-link" href="/valores">Valores</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="/servicios">Servicios</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="/eventos">Eventos</a>
+        <!-- CALENDARIO / HORARIO DE CLASES -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Calendario / Horario
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" th:href="@{/horario/estudiantes}">Estudiantes</a></li>
+            <li><a class="dropdown-item" th:href="@{/horario/instructor}">Instructor</a></li>
+          </ul>
         </li>
 
       </ul>
     </div>
   </div>
 </nav>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ⚡ Cerrar menú colapsable al hacer click en un link -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const menuCollapse = document.getElementById('menu');
+    const bsCollapse = new bootstrap.Collapse(menuCollapse, {toggle: false});
+    
+    document.querySelectorAll('.navbar-nav .nav-link, .dropdown-item').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (menuCollapse.classList.contains('show')) {
+          bsCollapse.hide();
+        }
+      });
+    });
+  });
+</script>
 
 </body>
 </html>

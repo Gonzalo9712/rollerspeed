@@ -9,5 +9,4 @@ public class RollerspeedApplication {
     public static void main(String[] args) {
         SpringApplication.run(RollerspeedApplication.class, args);
     }
-
 }

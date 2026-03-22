@@ -1,0 +1,22 @@
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container mt-4">
+    <h2>Registrar Instructor</h2>
+
+    <form th:action="@{/instructores}" th:object="${instructor}" method="post">
+
+        <div class="mb-3">
+            <label>Nombre</label>
+            <input type="text" th:field="*{nombre}" class="form-control"/>
+        </div>
+
+        <div class="mb-3">
+            <label>Especialidad</label>
+            <input type="text" th:field="*{especialidad}" class="form-control"/>
+        </div>
+
+        <button class="btn btn-success">Guardar</button>
+        <a href="/instructores" class="btn btn-secondary">Volver</a>
+
+    </form>
+</div>
