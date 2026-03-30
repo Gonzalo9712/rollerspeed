@@ -15,9 +15,14 @@ public class Instructor {
     // constructor vacío
     public Instructor() {}
 
-    // getters y setters
+    // GETTERS Y SETTERS
+
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getNombre() {

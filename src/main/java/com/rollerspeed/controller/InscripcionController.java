@@ -19,9 +19,7 @@ public class InscripcionController {
     @Autowired
     private EstudianteRepository estudianteRepository;
 
-    // ===========================
     // INSTRUCTORES
-    // ===========================
 
     // Mostrar formulario nuevo instructor + lista
     @GetMapping("/instructor")
@@ -60,9 +58,7 @@ public class InscripcionController {
         return "inscripcion/instructor";
     }
 
-    // ===========================
     // ESTUDIANTES
-    // ===========================
 
     // Mostrar formulario nuevo estudiante + lista
     @GetMapping("/estudiantes")

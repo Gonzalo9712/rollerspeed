@@ -1,7 +1,7 @@
 package com.rollerspeed.controller;
 
 import com.rollerspeed.model.Instructor;
-import com.rollerspeed.repository.InstructorRepository;
+import com.rollerspeed.service.InstructorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,11 +11,11 @@ import org.springframework.web.bind.annotation.*;
 public class InstructorController {
 
     @Autowired
-    private InstructorRepository instructorRepository;
+    private InstructorService instructorService;
 
     @GetMapping("/instructores")
     public String listar(Model model) {
-        model.addAttribute("instructores", instructorRepository.findAll());
+        model.addAttribute("instructores", instructorService.listar());
         return "instructores/listar";
     }
 
@@ -27,20 +27,20 @@ public class InstructorController {
 
     @PostMapping("/instructores")
     public String guardar(@ModelAttribute Instructor instructor) {
-        instructorRepository.save(instructor);
+        instructorService.guardar(instructor);
         return "redirect:/instructores";
     }
 
     @GetMapping("/instructores/editar/{id}")
     public String editar(@PathVariable Long id, Model model) {
-        Instructor instructor = instructorRepository.findById(id).orElse(null);
+        Instructor instructor = instructorService.buscarPorId(id);
         model.addAttribute("instructor", instructor);
         return "instructores/form";
     }
 
     @GetMapping("/instructores/eliminar/{id}")
     public String eliminar(@PathVariable Long id) {
-        instructorRepository.deleteById(id);
+        instructorService.eliminar(id);
         return "redirect:/instructores";
     }
 }

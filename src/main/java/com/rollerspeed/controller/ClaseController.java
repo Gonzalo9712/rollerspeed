@@ -1,11 +1,9 @@
 package com.rollerspeed.controller;
 
 import com.rollerspeed.model.Clase;
-import com.rollerspeed.model.Estudiante;
-import com.rollerspeed.model.Instructor;
-import com.rollerspeed.repository.ClaseRepository;
-import com.rollerspeed.repository.EstudianteRepository;
-import com.rollerspeed.repository.InstructorRepository;
+import com.rollerspeed.service.ClaseService;
+import com.rollerspeed.service.EstudianteService;
+import com.rollerspeed.service.InstructorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -18,80 +16,66 @@ import java.util.List;
 public class ClaseController {
 
     @Autowired
-    private ClaseRepository claseRepository;
+    private ClaseService claseService;
 
     @Autowired
-    private EstudianteRepository estudianteRepository;
+    private EstudianteService estudianteService;
 
     @Autowired
-    private InstructorRepository instructorRepository;
+    private InstructorService instructorService;
 
-    // =========================
     // LISTAR CLASES
-    // =========================
     @GetMapping
     public String listar(Model model) {
-        model.addAttribute("clases", claseRepository.findAll());
+        model.addAttribute("clases", claseService.listar());
         return "clases/listar";
     }
 
-    // =========================
     // FORMULARIO NUEVA CLASE
-    // =========================
     @GetMapping("/nuevo")
     public String formulario(Model model) {
         model.addAttribute("clase", new Clase());
-        model.addAttribute("estudiantes", estudianteRepository.findAll());
-        model.addAttribute("instructores", instructorRepository.findAll());
+        model.addAttribute("estudiantes", estudianteService.listar());
+        model.addAttribute("instructores", instructorService.listar());
         return "clases/form";
     }
 
-    // =========================
-    // GUARDAR / ACTUALIZAR CLASE
-    // =========================
+    // GUARDAR / ACTUALIZAR
     @PostMapping
     public String guardar(@ModelAttribute Clase clase) {
-        claseRepository.save(clase);
+        claseService.guardar(clase);
         return "redirect:/clases";
     }
 
-    // =========================
-    // EDITAR CLASE
-    // =========================
+    // EDITAR
     @GetMapping("/editar/{id}")
     public String editar(@PathVariable Long id, Model model) {
-        Clase clase = claseRepository.findById(id).orElse(null);
+        Clase clase = claseService.buscarPorId(id);
         model.addAttribute("clase", clase);
-        model.addAttribute("estudiantes", estudianteRepository.findAll());
-        model.addAttribute("instructores", instructorRepository.findAll());
+        model.addAttribute("estudiantes", estudianteService.listar());
+        model.addAttribute("instructores", instructorService.listar());
         return "clases/form";
     }
 
-    // =========================
-    // ELIMINAR CLASE
-    // =========================
+    // ELIMINAR
     @GetMapping("/eliminar/{id}")
     public String eliminar(@PathVariable Long id) {
-        claseRepository.deleteById(id);
+        claseService.eliminar(id);
         return "redirect:/clases";
     }
 
-    // =========================
     // HORARIOS POR ESTUDIANTE
-    // =========================
     @GetMapping("/horario/estudiante/{id}")
     public String horarioEstudiante(@PathVariable Long id, Model model) {
-        List<Clase> clases = claseRepository.findByEstudianteId(id);
+        List<Clase> clases = claseService.horarioPorEstudiante(id);
         model.addAttribute("clases", clases);
         return "clases/horario";
     }
 
-    // =========================
     // HORARIOS POR INSTRUCTOR
-    // =========================
     @GetMapping("/horario/instructor/{id}")
     public String horarioInstructor(@PathVariable Long id, Model model) {
-        List<Clase> clases = claseRepository.findByInstructorId(id);
+        List<Clase> clases = claseService.horarioPorInstructor(id);
         model.addAttribute("clases", clases);
         return "clases/horario";
     }

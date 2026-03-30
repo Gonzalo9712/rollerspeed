@@ -25,26 +25,63 @@ public class Clase {
     @JoinColumn(name = "estudiante_id")
     private Estudiante estudiante;
 
-    // Getters y Setters
-    public Long getId() { return id; }
+    // GETTERS Y SETTERS
 
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
+    public Long getId() {
+        return id;
+    }
 
-    public LocalDate getFecha() { return fecha; }
-    public void setFecha(LocalDate fecha) { this.fecha = fecha; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public LocalTime getHoraInicio() { return horaInicio; }
-    public void setHoraInicio(LocalTime horaInicio) { this.horaInicio = horaInicio; }
+    public String getNombre() { 
+        return nombre; 
+    }
 
-    public LocalTime getHoraFin() { return horaFin; }
-    public void setHoraFin(LocalTime horaFin) { this.horaFin = horaFin; }
+    public void setNombre(String nombre) { 
+        this.nombre = nombre; 
+    }
 
-    public Instructor getInstructor() { return instructor; }
-    public void setInstructor(Instructor instructor) { this.instructor = instructor; }
+    public LocalDate getFecha() { 
+        return fecha; 
+    }
 
-    public Estudiante getEstudiante() { return estudiante; }
-    public void setEstudiante(Estudiante estudiante) { this.estudiante = estudiante; }
+    public void setFecha(LocalDate fecha) { 
+        this.fecha = fecha; 
+    }
+
+    public LocalTime getHoraInicio() { 
+        return horaInicio; 
+    }
+
+    public void setHoraInicio(LocalTime horaInicio) { 
+        this.horaInicio = horaInicio; 
+    }
+
+    public LocalTime getHoraFin() { 
+        return horaFin; 
+    }
+
+    public void setHoraFin(LocalTime horaFin) { 
+        this.horaFin = horaFin; 
+    }
+
+    public Instructor getInstructor() { 
+        return instructor; 
+    }
+
+    public void setInstructor(Instructor instructor) { 
+        this.instructor = instructor; 
+    }
+
+    public Estudiante getEstudiante() { 
+        return estudiante; 
+    }
+
+    public void setEstudiante(Estudiante estudiante) { 
+        this.estudiante = estudiante; 
+    }
 
     // Método opcional para mostrar rango de hora en Thymeleaf
     @Transient
